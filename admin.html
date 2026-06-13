@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Administration Portal | GNO FIREBLADE</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-white admin-body">
+
+    <!-- LOGIN SCREEN -->
+    <div id="adminLoginScreen" class="admin-login-wrapper">
+        <div class="admin-login-card text-center animate-on-scroll scale-up">
+            <div class="login-logo-container">
+                <span class="logo-gold">GNO</span> FIREBLADE
+            </div>
+            <h1 class="login-title">Staff Administration Portal</h1>
+            <p class="login-subtitle">Provide your secure passkey to access appointments, client directories, and schedule configs.</p>
+            
+            <form id="adminLoginForm" class="premium-form max-400 margin-auto">
+                <div class="form-group text-left">
+                    <label for="adminPassword">Master Passkey</label>
+                    <div class="password-input-wrapper">
+                        <i class="fas fa-key key-icon-input"></i>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="••••••••••••" required>
+                    </div>
+                    <div class="login-error-msg" id="loginErrorMsg">Invalid passkey. Access denied.</div>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block">Authenticate Access <i class="fas fa-shield-alt icon-right"></i></button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="index.html" class="hover-gold"><i class="fas fa-arrow-left"></i> Return to Main Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN ADMIN INTERFACE (HIDDEN BY DEFAULT) -->
+    <div id="adminDashboardInterface" class="admin-dashboard-wrapper" style="display: none;">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-container">
+                <div class="admin-brand">
+                    <span class="logo-gold">GNO</span> FIREBLADE <span class="badge badge-gold">Staff Admin</span>
+                </div>
+                <div class="admin-user-nav">
+                    <span>Welcome back, <strong class="gold-text">Master Barber</strong></span>
+                    <button class="btn btn-sm btn-outline" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main-content">
+            <div class="container-fluid">
+                
+                <!-- TOP STATS CARDS -->
+                <div class="grid-4 stats-grid-row">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper bg-gold-tint">
+                            <i class="fas fa-calendar-check gold-text"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Appointments</span>
+                            <h2 class="stat-value" id="statTotalBookings">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper bg-blue-tint">
+                            <i class="fas fa-spinner text-info"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Pending Review</span>
+                            <h2 class="stat-value text-info" id="statPendingBookings">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper bg-green-tint">
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Approved Slots</span>
+                            <h2 class="stat-value text-success" id="statApprovedBookings">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper bg-red-tint">
+                            <i class="fas fa-times-circle text-danger"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Cancelled Slots</span>
+                            <h2 class="stat-value text-danger" id="statCancelledBookings">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTROLS & MANAGEMENT ROW -->
+                <div class="grid-admin-layout">
+                    
+                    <!-- LEFT COLUMN: APPOINTMENTS DIRECTORY -->
+                    <div class="admin-panel appointment-panel">
+                        <div class="panel-header">
+                            <h2><i class="far fa-calendar-alt gold-text"></i> Live Appointments Log</h2>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm btn-outline" id="btnRefreshBookings"><i class="fas fa-sync-alt"></i> Refresh</button>
+                                <button class="btn btn-sm btn-outline text-danger" id="btnClearAllBookings"><i class="fas fa-trash-alt"></i> Clear All</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="premium-table" id="appointmentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Client</th>
+                                        <th>Contact</th>
+                                        <th>Service</th>
+                                        <th>Date & Time</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTableBody">
+                                    <!-- Dynamic rows loaded from localStorage -->
+                                    <tr class="table-empty-row">
+                                        <td colspan="8" class="text-center">No appointments found in the system. Use the booking wizard to generate some.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: PRICING & SCHEDULING CONTROLS -->
+                    <div class="admin-side-panel">
+                        
+                        <!-- PANEL 1: CONFIG SERVICE PRICING -->
+                        <div class="admin-panel panel-sm">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-tags gold-text"></i> Service Pricing Config</h3>
+                            </div>
+                            <div class="panel-body">
+                                <p class="control-help-text">Update standard service rates. Changes immediately propagate to the main menus and booking form.</p>
+                                
+                                <form id="pricingConfigForm" class="premium-form">
+                                    <div class="config-price-row">
+                                        <label for="priceHaircut">Signature Haircut ($)</label>
+                                        <input type="number" id="priceHaircut" class="form-control" value="35" min="5" required>
+                                    </div>
+                                    <div class="config-price-row">
+                                        <label for="priceBeard">Master Beard Trim ($)</label>
+                                        <input type="number" id="priceBeard" class="form-control" value="20" min="5" required>
+                                    </div>
+                                    <div class="config-price-row">
+                                        <label for="priceCombo">The Royal Combo ($)</label>
+                                        <input type="number" id="priceCombo" class="form-control" value="50" min="5" required>
+                                    </div>
+                                    <div class="config-price-row">
+                                        <label for="priceKids">Young Gentlemen ($)</label>
+                                        <input type="number" id="priceKids" class="form-control" value="25" min="5" required>
+                                    </div>
+                                    <div class="config-price-row">
+                                        <label for="priceGrooming">Premium Executive ($)</label>
+                                        <input type="number" id="priceGrooming" class="form-control" value="60" min="5" required>
+                                    </div>
+                                    <div class="config-price-row">
+                                        <label for="priceMobile">VIP Mobile Barber ($)</label>
+                                        <input type="number" id="priceMobile" class="form-control" value="75" min="5" required>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-gold btn-block margin-top-15">Update Prices <i class="fas fa-save icon-right"></i></button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- PANEL 2: BLOCKOUT DATES & SLOTS -->
+                        <div class="admin-panel panel-sm margin-top-20">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-user-clock gold-text"></i> Operational Hours</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="hours-display-list">
+                                    <div class="hour-line"><span>Mon - Sat:</span> <strong class="gold-text">9:00 AM - 7:00 PM</strong></div>
+                                    <div class="hour-line"><span>Sunday:</span> <strong class="gold-text">10:00 AM - 5:00 PM</strong></div>
+                                </div>
+                                
+                                <h4 class="sub-section-title margin-top-15">Manage Day Slots</h4>
+                                <p class="control-help-text">Block out custom holiday or vacation dates to prevent clients from booking online.</p>
+                                
+                                <div class="blockout-date-controls">
+                                    <div class="form-group">
+                                        <input type="date" id="blockoutDateInput" class="form-control">
+                                    </div>
+                                    <button type="button" class="btn btn-outline btn-block btn-sm" id="btnBlockDate">Block Selected Date</button>
+                                </div>
+                                
+                                <div class="blocked-dates-list-wrapper margin-top-10">
+                                    <h5>Blocked Dates:</h5>
+                                    <ul class="blocked-dates-list" id="blockedDatesList">
+                                        <!-- Dynamically generated list -->
+                                        <li class="empty-list-item text-center">No blocked dates set.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Custom scripts handle dashboard state and interactions -->
+    <script src="app.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
