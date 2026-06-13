@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Appointment Booking | GNO FIREBLADE</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Schedule your premium grooming appointment at GNO FIREBLADE. Select your custom barber service, preferred date and time. Quick and secure booking in under 60 seconds.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark">
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="gold-text">GNO</span> FIREBLADE
+            </a>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#services" class="nav-link">Services</a></li>
+                    <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="index.html#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-outline">Back to Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Booking Wizard Section -->
+    <section class="booking-wizard-section">
+        <div class="container max-800">
+            <div class="booking-wizard-header text-center">
+                <span class="section-tagline">Secure Your Seat</span>
+                <h1 class="wizard-title">Grooming Appointment Wizard</h1>
+                <p class="wizard-subtitle">Complete the 5 quick steps below to book Miramar's finest grooming experience.</p>
+                
+                <!-- Progress Bar -->
+                <div class="wizard-progress-container">
+                    <div class="progress-bar-line">
+                        <div class="progress-bar-fill" id="progressFill" style="width: 25%;"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step active" data-step="1">
+                            <span class="step-icon"><i class="fas fa-scissors"></i></span>
+                            <span class="step-label">Service</span>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <span class="step-icon"><i class="far fa-calendar-alt"></i></span>
+                            <span class="step-label">Date</span>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <span class="step-icon"><i class="far fa-clock"></i></span>
+                            <span class="step-label">Time</span>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <span class="step-icon"><i class="far fa-user"></i></span>
+                            <span class="step-label">Details</span>
+                        </div>
+                        <div class="progress-step" data-step="5">
+                            <span class="step-icon"><i class="fas fa-check"></i></span>
+                            <span class="step-label">Done</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wizard-card">
+                <form id="bookingWizardForm">
+                    
+                    <!-- STEP 1: SELECT SERVICE -->
+                    <div class="wizard-step-pane active" id="stepPane1">
+                        <h2 class="pane-title"><span class="step-number-tag">Step 1</span> Select Grooming Service</h2>
+                        <p class="pane-subtitle">Choose one signature service from our standard and mobile menus below.</p>
+                        
+                        <div class="booking-services-grid">
+                            <!-- Radio card 1 -->
+                            <label class="service-radio-card">
+                                <input type="radio" name="bookingService" value="haircut" data-price="35" data-name="Signature Haircut" checked>
+                                <span class="radio-card-content">
+                                    <span class="radio-header">
+                                        <span class="service-title-text"><i class="fas fa-cut gold-text"></i> Signature Haircut</span>
+                                        <span class="service-price-text">$35</span>
+                                    </span>
+                                    <span class="service-description-text">Standard custom taper, razor crop, or skin fade. Wash and organic blow-dry styling.</span>
+                                </span>
+                            </label>
+
+                            <!-- Radio card 2 -->
+                            <label class="service-radio-card">
+                                <input type="radio" name="bookingService" value="beard" data-price="20" data-name="Master Beard Trim">
+                                <span class="radio-card-content">
+                                    <span class="radio-header">
+                                        <span class="service-title-text"><i class="fas fa-brush gold-text"></i> Master Beard Trim</span>
+                                        <span class="service-price-text">$20</span>
+                                    </span>
+                                    <span class="service-description-text">Complete beard sculpting, hot towel oil steam, and razor outlining detailing.</span>
+                                </span>
+                            </label>
+
+                            <!-- Radio card 3 -->
+                            <label class="service-radio-card">
+                                <input type="radio" name="bookingService" value="combo" data-price="50" data-name="The Royal Combo">
+                                <span class="radio-card-content">
+                                    <span class="radio-header">
+                                        <span class="service-title-text"><i class="fas fa-user-tie gold-text"></i> The Royal Combo</span>
+                                        <span class="service-price-text">$50</span>
+                                    </span>
+                                    <span class="service-description-text">Our ultimate combination: Signature Haircut & Master Beard Sculpting, with hot towel massage.</span>
+                                </span>
+                            </label>
+
+                            <!-- Radio card 4 -->
+                            <label class="service-radio-card">
+                                <input type="radio" name="bookingService" value="kids" data-price="25" data-name="Young Gentlemen">
+                                <span class="radio-card-content">
+                                    <span class="radio-header">
+                                        <span class="service-title-text"><i class="fas fa-child gold-text"></i> Young Gentlemen (Under 12)</span>
+                                        <span class="service-price-text">$25</span>
+                                    </span>
+                                    <span class="service-description-text">Custom patient scissor cut or fade for children under 12. Friendly vibe.</span>
+                                </span>
+                            </label>
+
+                            <!-- Radio card 5 -->
+                            <label class="service-radio-card">
+                                <input type="radio" name="bookingService" value="grooming" data-price="60" data-name="Premium Executive">
+                                <span class="radio-card-content">
+                                    <span class="radio-header">
+                                        <span class="service-title-text"><i class="fas fa-gem gold-text"></i> Premium Executive Plan</span>
+                                        <span class="service-price-text">$60</span>
+                                    </span>
+                                    <span class="service-description-text">Signature Haircut, beard shave, charcoal peel mask, face massage and wash.</span>
+                                </span>
+                            </label>
+
+                            <!-- Radio card 6 -->
+                            <label class="service-radio-card">
+                                <input type="radio" name="bookingService" value="mobile" data-price="75" data-name="VIP Mobile Barber Visit">
+                                <span class="radio-card-content">
+                                    <span class="radio-header">
+                                        <span class="service-title-text"><i class="fas fa-truck gold-text"></i> VIP Mobile Barber Visit</span>
+                                        <span class="service-price-text">$75</span>
+                                    </span>
+                                    <span class="service-description-text">Master haircut at your absolute convenience (Home, Hotel, or Office in Miramar area).</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="wizard-nav-buttons">
+                            <div></div> <!-- placeholder -->
+                            <button type="button" class="btn btn-gold btn-next" data-next="2">Next Step <i class="fas fa-arrow-right icon-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: SELECT DATE -->
+                    <div class="wizard-step-pane" id="stepPane2">
+                        <h2 class="pane-title"><span class="step-number-tag">Step 2</span> Choose Appointment Date</h2>
+                        <p class="pane-subtitle">We operate Mon-Sat (9AM-7PM) and Sun (10AM-5PM). Select a day below.</p>
+                        
+                        <div class="date-picker-container">
+                            <div class="form-group max-400 margin-auto text-center">
+                                <label for="bookingDate" class="booking-field-label">Preferred Date</label>
+                                <input type="date" id="bookingDate" class="form-control text-center date-input-premium" required>
+                                <div class="date-warning-msg" id="dateWarning"></div>
+                            </div>
+                            
+                            <!-- Calendar Guidelines -->
+                            <div class="calendar-guidelines max-500 margin-auto">
+                                <div class="guideline"><span class="bullet gold"></span> <strong>Booking Window:</strong> Same-day bookings must be made 2 hours in advance.</div>
+                                <div class="guideline"><span class="bullet"></span> <strong>Sunday Schedule:</strong> Limited mobile booking slots.</div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-buttons">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev="1"><i class="fas fa-arrow-left icon-left"></i> Previous</button>
+                            <button type="button" class="btn btn-gold btn-next" data-next="3" id="dateNextBtn" disabled>Choose Time Slot <i class="fas fa-arrow-right icon-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: SELECT TIME -->
+                    <div class="wizard-step-pane" id="stepPane3">
+                        <h2 class="pane-title"><span class="step-number-tag">Step 3</span> Select Time Slot</h2>
+                        <p class="pane-subtitle">Slots are scheduled in 1-hour intervals. Select an available slot below.</p>
+                        
+                        <div class="time-slots-wrapper">
+                            <h3 class="slots-day-title" id="selectedDateDisplay">Appointments for [Selected Date]</h3>
+                            
+                            <!-- Available Slots container -->
+                            <div class="slots-grid" id="slotsGrid">
+                                <!-- Generated dynamically via javascript, but let's have standard slots -->
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-buttons">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev="2"><i class="fas fa-arrow-left icon-left"></i> Previous</button>
+                            <button type="button" class="btn btn-gold btn-next" data-next="4" id="timeNextBtn" disabled>Enter Customer Details <i class="fas fa-arrow-right icon-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: CUSTOMER DETAILS -->
+                    <div class="wizard-step-pane" id="stepPane4">
+                        <h2 class="pane-title"><span class="step-number-tag">Step 4</span> Contact & Booking Details</h2>
+                        <p class="pane-subtitle">Provide your secure contact details to generate the unique booking ID.</p>
+                        
+                        <div class="customer-info-form max-600 margin-auto">
+                            <div class="form-row grid-2-form">
+                                <div class="form-group">
+                                    <label for="custFirstName">First Name</label>
+                                    <input type="text" id="custFirstName" class="form-control" placeholder="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custLastName">Last Name</label>
+                                    <input type="text" id="custLastName" class="form-control" placeholder="Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row grid-2-form">
+                                <div class="form-group">
+                                    <label for="custEmail">Email Address</label>
+                                    <input type="email" id="custEmail" class="form-control" placeholder="john.doe@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custPhone">Phone Number</label>
+                                    <input type="tel" id="custPhone" class="form-control" placeholder="(786) 555-1234" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="custNotes">Special Requests / Mobile Directions (Optional)</label>
+                                    <textarea id="custNotes" class="form-control" rows="3" placeholder="I have thick hair / Please deliver mobile service to Apartment 4B on Miramar Pkwy..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-buttons">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev="3"><i class="fas fa-arrow-left icon-left"></i> Previous</button>
+                            <button type="button" class="btn btn-gold btn-next" id="submitBookingBtn">Secure Reservation <i class="fas fa-lock icon-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: BOOKING CONFIRMATION -->
+                    <div class="wizard-step-pane" id="stepPane5">
+                        <div class="booking-confirmation-wrapper text-center max-600 margin-auto animate-on-scroll scale-up">
+                            <div class="confirmation-success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2 class="confirmation-headline">Reservation Fully Secured!</h2>
+                            <p class="confirmation-tagline">Your seat at GNO FIREBLADE has been locked in.</p>
+                            
+                            <div class="booking-summary-receipt">
+                                <div class="receipt-row">
+                                    <span class="label">Booking Status:</span>
+                                    <span class="val status-pending-tag" id="summaryStatus">PENDING STAFF APPROVAL</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="label">Booking ID:</span>
+                                    <span class="val gold-text font-bold" id="summaryID">GF-4321-X</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="label">Selected Service:</span>
+                                    <span class="val" id="summaryService">Signature Haircut</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="label">Date & Time:</span>
+                                    <span class="val" id="summaryDateTime">Wednesday, June 20, 2026 at 2:00 PM</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="label">Total Price:</span>
+                                    <span class="val gold-text font-bold" id="summaryPrice">$35.00</span>
+                                </div>
+                                <div class="receipt-row last">
+                                    <span class="label">Client:</span>
+                                    <span class="val" id="summaryClient">John Doe</span>
+                                </div>
+                            </div>
+
+                            <div class="confirmation-tips">
+                                <p><i class="fas fa-envelope gold-text"></i> A confirmation email has been simulated and sent to <strong id="summaryEmail">john.doe@example.com</strong>.</p>
+                                <p><i class="fas fa-bell gold-text"></i> Real-time SMS notifications have been transmitted to Miramar central control.</p>
+                            </div>
+
+                            <div class="confirmation-actions">
+                                <a href="index.html" class="btn btn-gold">Return to Home</a>
+                                <button type="button" class="btn btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print Receipt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container text-center">
+            <p>&copy; 2026 GNO FIREBLADE. Luxury Grooming Booking Service. Miramar, FL.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Core Script handles Wizard logic -->
+    <script src="app.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
